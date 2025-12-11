@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тестирование №1 — Базы данных и ER-моделирование</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #4b5563;
+            margin-bottom: 24px;
+        }
+
+        .question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .question h2 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.05s;
+        }
+
+        .option input[type="radio"] {
+            margin-top: 4px;
+        }
+
+        .option span.text {
+            flex: 1;
+        }
+
+        .option:hover {
+            background: #e5e7eb;
+        }
+
+        .question.correct {
+            border-color: #16a34a;
+            background: #ecfdf3;
+        }
+
+        .question.incorrect {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .question.not-answered {
+            border-color: #9ca3af;
+            background: #f9fafb;
+        }
+
+        .right-option {
+            background: #dcfce7;
+        }
+
+        .wrong-option {
+            background: #fee2e2;
+        }
+
+        .buttons {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        #check-btn {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        #check-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #reset-btn {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        #reset-btn:hover {
+            background: #d1d5db;
+        }
+
+        #result {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        #result span.percentage {
+            font-weight: 700;
+        }
+
+        .legend {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 8px;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+        }
+
+        .legend-correct {
+            background: #dcfce7;
+        }
+
+        .legend-wrong {
+            background: #fee2e2;
+        }
+
+        .legend-not-answered {
+            background: #f9fafb;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 16px;
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Тестирование №1</h1>
+    <p class="instruction">
+        Внимательно прочитайте вопрос и выберите один правильный вариант ответа.
+    </p>
+
+    <form id="quiz-form">
+        <!-- Вопрос 1 -->
+        <div class="question" data-question="1">
+            <h2>1. Что является главным отличием Базы Данных (БД) от файловой системы хранения информации?</h2>
+            <label class="option">
+                <input type="radio" name="q1" value="a">
+                <span class="text">а) Базы данных занимают меньше места на диске.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q1" value="b">
+                <span class="text">б) Базы данных обеспечивают независимость данных от прикладных программ и централизованное управление.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q1" value="c">
+                <span class="text">в) Базы данных могут хранить только числа, а файловые системы — текст.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q1" value="d">
+                <span class="text">г) Базы данных не требуют использования компьютеров.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="question" data-question="2">
+            <h2>2. Как называется программное обеспечение, предназначенное для создания, ведения и обеспечения коллективного доступа к базам данных?</h2>
+            <label class="option">
+                <input type="radio" name="q2" value="a">
+                <span class="text">а) Операционная система (ОС).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q2" value="b">
+                <span class="text">б) Система Управления Базами Данных (СУБД).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q2" value="c">
+                <span class="text">в) Интегрированная среда разработки (IDE).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q2" value="d">
+                <span class="text">г) Файловый менеджер.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="question" data-question="3">
+            <h2>3. На чем базируется реляционная модель данных?</h2>
+            <label class="option">
+                <input type="radio" name="q3" value="a">
+                <span class="text">а) На представлении данных в виде графов и узлов.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q3" value="b">
+                <span class="text">б) На совокупности двумерных таблиц (отношений) и связей между ними.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q3" value="c">
+                <span class="text">в) На иерархической древовидной структуре.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q3" value="d">
+                <span class="text">г) На неструктурированном тексте.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 4 -->
+        <div class="question" data-question="4">
+            <h2>4. Как в реляционной теории называется строка таблицы?</h2>
+            <label class="option">
+                <input type="radio" name="q4" value="a">
+                <span class="text">а) Атрибут.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q4" value="b">
+                <span class="text">б) Домен.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q4" value="c">
+                <span class="text">в) Кортеж (Запись).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q4" value="d">
+                <span class="text">г) Схема.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 5 -->
+        <div class="question" data-question="5">
+            <h2>5. Что является основной целью этапа концептуального проектирования?</h2>
+            <label class="option">
+                <input type="radio" name="q5" value="a">
+                <span class="text">а) Создание информационной модели предметной области, не зависящей от конкретной СУБД и оборудования.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q5" value="b">
+                <span class="text">б) Написание SQL-кода для создания таблиц.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q5" value="c">
+                <span class="text">в) Закупка серверного оборудования.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q5" value="d">
+                <span class="text">г) Распределение прав доступа пользователей.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 6 -->
+        <div class="question" data-question="6">
+            <h2>6. Что в терминологии ER-моделирования (Entity-Relationship) называется «Сущностью»?</h2>
+            <label class="option">
+                <input type="radio" name="q6" value="a">
+                <span class="text">а) Свойство объекта (например, вес или цвет).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q6" value="b">
+                <span class="text">б) Связь между двумя таблицами.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q6" value="c">
+                <span class="text">в) Объект реального или виртуального мира, информацию о котором необходимо хранить (например, Студент, Товар).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q6" value="d">
+                <span class="text">г) Программный код, обрабатывающий данные.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 7 -->
+        <div class="question" data-question="7">
+            <h2>7. Какой элемент ER-диаграммы отвечает на вопрос «Какое свойство имеет объект?»</h2>
+            <label class="option">
+                <input type="radio" name="q7" value="a">
+                <span class="text">а) Сущность.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q7" value="b">
+                <span class="text">б) Атрибут.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q7" value="c">
+                <span class="text">в) Ключ.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q7" value="d">
+                <span class="text">г) Связь.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 8 -->
+        <div class="question" data-question="8">
+            <h2>8. Каково назначение Первичного ключа (Primary Key)?</h2>
+            <label class="option">
+                <input type="radio" name="q8" value="a">
+                <span class="text">а) Описание назначения таблицы.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q8" value="b">
+                <span class="text">б) Связь с другой таблицей.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q8" value="c">
+                <span class="text">в) Однозначная идентификация каждой записи (экземпляра сущности) в таблице.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q8" value="d">
+                <span class="text">г) Шифрование данных таблицы.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 9 -->
+        <div class="question" data-question="9">
+            <h2>9. Определите тип связи: «Один покупатель может оформить много заказов, но каждый конкретный заказ принадлежит только одному покупателю».</h2>
+            <label class="option">
+                <input type="radio" name="q9" value="a">
+                <span class="text">а) Один к одному (1:1).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q9" value="b">
+                <span class="text">б) Один ко многим (1:M).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q9" value="c">
+                <span class="text">в) Многие ко многим (M:N).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q9" value="d">
+                <span class="text">г) Многие к одному (M:1) — со стороны Покупателя.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 10 -->
+        <div class="question" data-question="10">
+            <h2>10. Определите тип связи: «Один студент может изучать много дисциплин, и одну дисциплину могут изучать много студентов».</h2>
+            <label class="option">
+                <input type="radio" name="q10" value="a">
+                <span class="text">а) Один к одному (1:1).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q10" value="b">
+                <span class="text">б) Один ко многим (1:M).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q10" value="c">
+                <span class="text">в) Многие ко многим (M:N).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q10" value="d">
+                <span class="text">г) Нет связи.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 11 -->
+        <div class="question" data-question="11">
+            <h2>11. Как графически обозначается Сущность в классической нотации Питера Чена?</h2>
+            <label class="option">
+                <input type="radio" name="q11" value="a">
+                <span class="text">а) Ромб.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q11" value="b">
+                <span class="text">б) Овал.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q11" value="c">
+                <span class="text">в) Прямоугольник.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q11" value="d">
+                <span class="text">г) Стрелка.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 12 -->
+        <div class="question" data-question="12">
+            <h2>12. Что такое «Домен атрибута»?</h2>
+            <label class="option">
+                <input type="radio" name="q12" value="a">
+                <span class="text">а) Уникальное имя атрибута.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q12" value="b">
+                <span class="text">б) Множество допустимых значений, которые может принимать атрибут (например, целые числа от 1 до 100).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q12" value="c">
+                <span class="text">в) Местоположение атрибута на диске.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q12" value="d">
+                <span class="text">г) Связь атрибута с другой таблицей.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 13 -->
+        <div class="question" data-question="13">
+            <h2>13. Какой атрибут является «Внешним ключом» (Foreign Key)?</h2>
+            <label class="option">
+                <input type="radio" name="q13" value="a">
+                <span class="text">а) Атрибут, который является первичным ключом в другой таблице и используется для создания связи.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q13" value="b">
+                <span class="text">б) Атрибут, который всегда имеет пустое значение.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q13" value="c">
+                <span class="text">в) Атрибут, который хранится в отдельном файле вне базы данных.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q13" value="d">
+                <span class="text">г) Атрибут, который вычисляется автоматически.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 14 -->
+        <div class="question" data-question="14">
+            <h2>14. Как в реляционной базе данных реализуется связь «Многие ко многим» (M:N)?</h2>
+            <label class="option">
+                <input type="radio" name="q14" value="a">
+                <span class="text">а) Путем создания двух внешних ключей в одной из таблиц.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q14" value="b">
+                <span class="text">б) Эта связь не поддерживается реляционными базами.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q14" value="c">
+                <span class="text">в) Путем создания дополнительной (промежуточной) таблицы, содержащей внешние ключи на обе связываемые таблицы.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q14" value="d">
+                <span class="text">г) Путем дублирования данных в каждой строке.</span>
+            </label>
+        </div>
+
+        <!-- Вопрос 15 -->
+        <div class="question" data-question="15">
+            <h2>15. Какое требование предъявляется к атрибутам на этапе концептуального проектирования (атомарность)?</h2>
+            <label class="option">
+                <input type="radio" name="q15" value="a">
+                <span class="text">а) Атрибут должен содержать только цифры.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q15" value="b">
+                <span class="text">б) Атрибут должен быть неделимым (например, нельзя хранить «Иванов И.И., Москва» в одном поле, нужно разделять на ФИО и Город).</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q15" value="c">
+                <span class="text">в) Атрибут должен быть зашифрован.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="q15" value="d">
+                <span class="text">г) Атрибут должен дублироваться в каждой таблице.</span>
+            </label>
+        </div>
+
+        <div class="buttons">
+            <button type="button" id="check-btn">Проверить ответы</button>
+            <button type="reset" id="reset-btn">Сбросить тест</button>
+        </div>
+    </form>
+
+    <div id="result"></div>
+
+    <div class="legend">
+        <span class="legend-item">
+            <span class="legend-color legend-correct"></span> правильный вариант
+        </span>
+        <span class="legend-item">
+            <span class="legend-color legend-wrong"></span> выбран неверный
+        </span>
+        <span class="legend-item">
+            <span class="legend-color legend-not-answered"></span> вопрос без ответа
+        </span>
+    </div>
+</div>
+
+<script>
+    // Таблица правильных ответов
+    const correctAnswers = {
+        q1: "b",
+        q2: "b",
+        q3: "b",
+        q4: "c",
+        q5: "a",
+        q6: "c",
+        q7: "b",
+        q8: "c",
+        q9: "b",
+        q10: "c",
+        q11: "c",
+        q12: "b",
+        q13: "a",
+        q14: "c",
+        q15: "b"
+    };
+
+    const form = document.getElementById("quiz-form");
+    const resultBlock = document.getElementById("result");
+    const checkBtn = document.getElementById("check-btn");
+
+    function clearVisualState() {
+        document.querySelectorAll(".question").forEach(q => {
+            q.classList.remove("correct", "incorrect", "not-answered");
+        });
+        document.querySelectorAll(".option").forEach(opt => {
+            opt.classList.remove("right-option", "wrong-option");
+        });
+    }
+
+    checkBtn.addEventListener("click", () => {
+        clearVisualState();
+
+        let score = 0;
+        const total = Object.keys(correctAnswers).length;
+
+        for (let i = 1; i <= total; i++) {
+            const name = "q" + i;
+            const correct = correctAnswers[name];
+
+            const questionEl = document.querySelector('.question[data-question="' + i + '"]');
+            const chosen = form.querySelector('input[name="' + name + '"]:checked');
+
+            const correctInput = form.querySelector('input[name="' + name + '"][value="' + correct + '"]');
+            const correctLabel = correctInput ? correctInput.closest(".option") : null;
+
+            if (!chosen) {
+                questionEl.classList.add("not-answered");
+            } else {
+                const chosenLabel = chosen.closest(".option");
+
+                if (chosen.value === correct) {
+                    score++;
+                    questionEl.classList.add("correct");
+                } else {
+                    questionEl.classList.add("incorrect");
+                    if (chosenLabel) {
+                        chosenLabel.classList.add("wrong-option");
+                    }
+                }
+            }
+
+            if (correctLabel) {
+                correctLabel.classList.add("right-option");
+            }
+        }
+
+        const percent = Math.round((score / total) * 100);
+        let message = "";
+
+        if (percent === 100) {
+            message = "Отличный результат! Все ответы верны.";
+        } else if (percent >= 80) {
+            message = "Очень хорошо! Есть небольшие неточности.";
+        } else if (percent >= 50) {
+            message = "Неплохо, но стоит повторить теорию по базам данных.";
+        } else {
+            message = "Рекомендуется внимательно пересмотреть материалы по теме и попробовать ещё раз.";
+        }
+
+        resultBlock.innerHTML =
+            `Вы набрали <strong>${score}</strong> из <strong>${total}</strong> ` +
+            `(<span class="percentage">${percent}%</span>).<br>${message}`;
+    });
+
+    form.addEventListener("reset", () => {
+        // Небольшая задержка, чтобы браузер успел сбросить radio
+        setTimeout(() => {
+            clearVisualState();
+            resultBlock.textContent = "";
+        }, 0);
+    });
+</script>
+</body>
+</html>
